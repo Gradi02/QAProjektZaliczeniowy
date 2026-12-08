@@ -233,7 +233,7 @@ Zestaw backendowy i raport JUnit XML (100 parametryzowanych przypadków legalnyc
 
 ```powershell
 poetry install --with dev --no-root
-poetry run python -m pytest -q app/tests --junitxml=ak01-results.xml -o junit_family=legacy
+poetry run python -m pytest -q app/tests
 ```
 
 Frontend z katalogu `Chess\frontend` (Jest 29, Node.js 14.15+):
