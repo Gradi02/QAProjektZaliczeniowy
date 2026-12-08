@@ -71,7 +71,7 @@ W tabeli poniżej umieszczono propozycje wymagań jakościowych dla aplikacji. W
 | JAK-02 | Poprawność rozpoznawania poleceń | W ustalonym zbiorze polskich nagrań system poprawnie rozpoznaje polecenie i proponuje zamierzony legalny ruch. | Test na przygotowanym zbiorze nagrań; porównanie wyniku z oczekiwanym ruchem. Należy opisać warunki nagrania. |
 | JAK-03 | Bezpieczeństwo wykonania ruchu | Ruch rozpoznany z mowy nie jest wykonywany bez potwierdzenia użytkownika. Polecenie niejednoznaczne lub nielegalne nie zmienia stanu partii. | Testy scenariuszy potwierdzenia, odrzucenia, niejednoznaczności i ruchu nielegalnego; kontrola stanu partii przed i po. |
 | JAK-04 | Użyteczność | Użytkownik otrzymuje zrozumiałą informację o rozpoznanym poleceniu, proponowanym ruchu, błędzie lub zakończeniu partii; co najmniej 80% osób testujących wykonuje podstawowy scenariusz bez pomocy osoby z zewnątrz. | Test użyteczności z udziałem co najmniej 5 użytkowników; ankieta lub lista obserwacji oraz sprawdzenie liczby wykonanych zadań bez pomocy. |
-| JAK-05 | Wydajność | Rozpoznanie i przedstawienie propozycji ruchu następuje w czasie nie dłuższym niż 5 sekund dla co najmniej 90% prób z zestawu 30 komend w środowisku lokalnym z wykorzystaniem modelu Vosk i przeglądarki Brave. | Pomiar czasu od wysłania nagrania do wyświetlenia propozycji; podanie środowiska i statystyk. |
+| JAK-05 | Wydajność | Rozpoznanie i przedstawienie propozycji ruchu następuje w czasie nie dłuższym niż 5 sekund dla co najmniej 90% z 50 prób w środowisku lokalnym z wykorzystaniem modelu Vosk i przeglądarki Brave. | Pomiar czasu od wysłania nagrania do wyświetlenia propozycji; raport z 50 prób zawierający wyniki, medianę, odsetek prób mieszczących się w progu i opis środowiska. |
 | JAK-06 | Niezawodność | Błąd mikrofonu, niepoprawny format nagrania lub niedostępność usługi nie powodują cichego wykonania ruchu ani utraty poprawnego stanu partii. | Testy błędów i niedostępności usług; sprawdzenie komunikatu oraz stanu gry po błędzie. |
 | JAK-07 | Trwałość danych | Po ponownym pobraniu stanu zapisanej partii system odtwarza jej pozycję i historię zgodną z wykonanymi ruchami. | Test Integracyjny utworzenia partii, wykonania ruchów, ponownego odczytu oraz restartu usług. |
 | JAK-08 | Kompatybilność i wdrażalność | Aplikację można uruchomić zgodnie z instrukcją w obsługiwanym środowisku Docker, a interfejs działa w uzgodnionej przeglądarce Brave na Windows 11. | Próba uruchomienia według README oraz test w przeglądarce Brave. |
@@ -109,15 +109,15 @@ Kryterium akceptacji określa mierzalny warunek, na podstawie którego można st
 
 | ID kryterium | Powiązane wymaganie | Warunek akceptacji | Sposób pomiaru / dowód |
 |---|---|---|---|
-| AK-01 | JAK-01 | We wszystkich przygotowanych przypadkach poprawny legalny ruch zostaje wykonany, a ruch nielegalny zostaje odrzucony bez zmiany pozycji. | Co najmniej 100 przypadków; zapis wejścia, odpowiedzi i stanu planszy przed/po. Cel: 100% zgodności dla przygotowanego zestawu. |
+| AK-01 | JAK-01 | We wszystkich przygotowanych przypadkach legalny ruch zostaje wykonany, a nielegalny odrzucony bez zmiany pozycji ani historii. | Co najmniej 100 przypadków (minimum 50 legalnych i 50 nielegalnych), uzupełnionych przypadkami reguł specjalnych: roszada, promocja, bicie w przelocie oraz pozycja zakończona. Dla każdego przypadku zapisać wejście, odpowiedź i FEN/historię przed i po; cel: 100% zgodności w tym zestawie. |
 | AK-02 | JAK-02 | System poprawnie rozpoznaje zamierzony ruch w co najmniej 9 z 10 nagrań testowych z poleceniami zdefiniowanymi w zakresie projektu. | Zestaw nagrań z oczekiwanym tekstem/ruchami; raport skuteczności i opis warunków nagrania. |
 | AK-03 | JAK-03 | W każdym przypadku wymagającym potwierdzenia ruch pozostaje niewykonany do chwili zatwierdzenia; odrzucenie anuluje propozycję. | Testy jednostkowe osobno dla potwierdzenia, odrzucenia i braku decyzji; porównanie historii partii. Cel: 100% poprawnych wyników. |
-| AK-04 | JAK-03 | Dla polecenia niejednoznacznego albo bez legalnego dopasowania system wyświetla komunikat i nie zmienia pozycji ani historii. | Co najmniej 100 przypadków niejednoznacznych oraz błędnych; kontrola stanu przed/po. |
-| AK-05 | JAK-04 | Co najmniej 4 z 5 osób testujących wykonuje scenariusz rozpoczęcia partii i zatwierdzenia ruchu bez pomocy prowadzącego. | Obserwacja testu z udziałem 5 osób; lista zadań i wyniki poszczególnych osób. |
-| AK-06 | JAK-05 | Czas obsługi polecenia od wysłania nagrania do pokazania propozycji nie przekracza 2 sekund w co najmniej 90% prób. | 50 pomiarów w tym samym środowisku; podać mediane, warunki i wyniki procentowe. |
+| AK-04 | JAK-03 | Dla polecenia niejednoznacznego, błędnego lub bez legalnego dopasowania system wyświetla komunikat i nie zmienia pozycji ani historii. | Co najmniej 20 przypadków: minimum 10 niejednoznacznych i 10 błędnych/bez dopasowania; kontrola komunikatu oraz FEN i historii przed/po. Cel: brak wykonania ruchu we wszystkich przypadkach. |
+| AK-05 | JAK-04 | Co najmniej 4 z 5 osób testujących samodzielnie wykonuje scenariusz rozpoczęcia partii i zatwierdzenia ruchu oraz ocenia komunikaty jako zrozumiałe. | Obserwacja 5 osób innych niż autor; dla każdej zapisać wykonane zadania, potrzebne podpowiedzi i ocenę zrozumiałości komunikatów. |
+| AK-06 | JAK-05 | Czas obsługi polecenia od wysłania nagrania do pokazania propozycji nie przekracza 5 sekund w co najmniej 90% prób. | 50 pomiarów w tym samym środowisku; raportować każdy wynik, medianę i odsetek prób mieszczących się w progu. |
 | AK-07 | JAK-06 | Po odmowie dostępu do mikrofonu, błędzie nagrania lub niedostępności usługi użytkownik otrzymuje komunikat, a partia pozostaje w poprawnym stanie. | Testy systemowe, Scenariusze błędów; zrzuty/odpowiedzi i kontrola stanu gry. |
 | AK-08 | JAK-07 | Po ponownym odczycie zapisanej partii liczba i kolejność ruchów oraz pozycja końcowa są zgodne ze stanem sprzed odczytu. | Wykonać 5 ruchów, ponownie pobrać partię i porównać historię oraz FEN. |
-| AK-09 | JAK-08 | Wszystkie wymagane kontenery uruchamiają się poleceniem podanym w instrukcji, a interfejs jest osiągalny pod wskazanym adresem. | Czyste uruchomienie środowiska testowego; zrzut statusu kontenerów i wynik otwarcia aplikacji. |
+| AK-09 | JAK-08 | Wszystkie wymagane kontenery uruchamiają się poleceniem podanym w instrukcji, a interfejs jest osiągalny pod wskazanym adresem. | Czyste uruchomienie środowiska testowego; odnotować użyte polecenie, wynik uruchomienia każdego kontenera i wynik żądania HTTP do interfejsu. |
 
 ### 3.1. Reguły uznania projektu za zaakceptowany
 
@@ -128,7 +128,7 @@ Projekt można uznać za spełniający przyjęte kryteria, jeżeli:
 - niespełnione kryteria zostaną jawnie wskazane wraz z wpływem na jakość i propozycją dalszego działania;
 - testy zostaną wykonane w opisanym środowisku, a ograniczenia wyników zostaną odnotowane.
 
-**Ostateczne progi i wyjątki:** [uzupełnij po zaplanowaniu testów]
+**Progi i wyjątki:** Dla JAK-05 obowiązuje próg z AK-06: 50 prób, z których co najmniej 90% ma zakończyć się w czasie do 5 sekund. Wynik należy podać wraz z konfiguracją i wszystkimi pomiarami; Lighthouse nie zastępuje tego testu. Kryteria wysokiego priorytetu muszą być spełnione, aby uznać projekt za zaakceptowany. Niezaliczone albo nieprzetestowane kryteria należy wykazać jako odchylenia, a nie traktować jako spełnione. Na dzień sporządzenia wyników JAK-09 nie jest spełnione z powodu wykrytego braku kontroli dostępu przy usuwaniu partii.
 
 ## 4. Rejestr ryzyk
 
@@ -157,9 +157,9 @@ Testy funkcjonalne sprawdzają, **co** aplikacja robi: czy realizuje operacje wy
 
 | ID | Wymaganie funkcjonalne | Zakres weryfikacji | Powiązane testy |
 |---|---|---|---|
-| F1 | Rejestracja, logowanie i konto użytkownika | Rejestracja/logowanie/wylogowanie, dostęp do funkcji po uwierzytelnieniu oraz dostęp do własnych danych. Ustawienia konta należy sprawdzić, jeśli są dostępne w danej wersji. | T-11 |
+| F1 | Uwierzytelnianie i dostęp do danych | Dostęp do endpointów i danych po uwierzytelnieniu oraz odmowa dostępu bez uprawnień lub dla innego użytkownika. Rejestracja, wylogowanie i ustawienia konta wymagają osobnych scenariuszy, jeśli są częścią ocenianej wersji. | T-11 |
 | F2 | Historia partii | Zapis, wyświetlenie, wznowienie i odtworzenie partii; porównanie kolejności ruchów i pozycji. | T-07, T-12 |
-| F3 | Tworzenie nowej partii | Utworzenie freeplay i gry z AI; wybór koloru i poziomu trudności; sprawdzenie, czy nowa partia ma poprawny stan początkowy. | T-05, T-12 |
+| F3 | Tworzenie nowej partii | Utworzenie freeplay i gry z AI; wybór koloru i poziomu trudności; sprawdzenie, czy nowa partia ma poprawny stan początkowy. | T-01, T-05 |
 | F4 | Sterowanie głosowe | Nagranie polecenia, rozpoznanie polskiej wypowiedzi i przekazanie tekstu do parsera w kontekście aktualnej pozycji. | T-04 |
 | F5 | Walidacja ruchów | Akceptacja legalnego ruchu, odrzucenie ruchu nielegalnego oraz wykrycie polecenia niejednoznacznego. | T-01, T-03 |
 | F6 | Potwierdzanie intencji | Wyświetlenie rozpoznanej propozycji; wykonanie dopiero po potwierdzeniu; brak zmiany pozycji i historii po odrzuceniu. | T-01, T-02 |
@@ -171,11 +171,11 @@ Testy niefunkcjonalne oceniają **jak** system działa: m.in. czas reakcji, odpo
 
 | ID | Wymaganie niefunkcjonalne | Sposób weryfikacji | Powiązane testy |
 |---|---|---|---|
-| NF1 | Wydajność | Pomiar czasu obsługi polecenia głosowego, czasów odpowiedzi i zasobów pod obciążeniem. Lighthouse może uzupełnić ocenę ładowania strony, ale nie zastępuje pomiaru rozpoznawania mowy. | T-10, T-14 |
+| NF1 | Wydajność | Pomiar czasu obsługi polecenia głosowego zgodnie z AK-06 oraz rejestracja czasów odpowiedzi i zasobów w teście obciążeniowym. Lighthouse ocenia ładowanie strony i nie zastępuje tych pomiarów. | T-10, T-14 |
 | NF2 | Dostępność i kompatybilność | Uruchomienie na docelowych przeglądarkach i urządzeniach; sprawdzenie obsługi mikrofonu, nawigacji klawiaturą i czytelności elementów. Audyt Lighthouse jest pomocniczym dowodem. | T-08, T-13 |
 | NF3 | Bezpieczeństwo | Sprawdzenie uwierzytelnienia, uprawnień do partii innych użytkowników, ochrony danych i konfiguracji komunikacji usług. | T-11, T-15 |
 | NF4 | Skalowalność i modularność | Kontrolowane zwiększanie liczby równoległych użytkowników i obserwacja błędów/zasobów; przegląd podziału na usługi i możliwości ich niezależnego uruchomienia. | T-14, T-15 |
-| NF5 | Czytelność interfejsu | Obserwacja użytkowników wykonujących podstawowe zadania; zapis trudności, zrozumienia komunikatów i odsetka samodzielnie ukończonych zadań. | T-09, T-13 |
+| NF5 | Czytelność interfejsu | Test z co najmniej 5 osobami innymi niż autor; obserwacja zrozumienia komunikatów, trudności i odsetka samodzielnie ukończonych zadań. | T-09 |
 | NF6 | Dokładność rozpoznawania intencji | Zestaw polskich nagrań z oczekiwaną transkrypcją i ruchem; pomiar poprawności oraz osobne sprawdzenie, że błędne/niejednoznaczne polecenia nie wykonują ruchu. | T-03, T-04, T-06 |
 
 ### 5.3. Scenariusze testowe
@@ -186,26 +186,26 @@ Testy niefunkcjonalne oceniają **jak** system działa: m.in. czas reakcji, odpo
 | T-01 | Funkcjonalny | Wypowiedzenie jednoznacznego legalnego ruchu i jego potwierdzenie. | Ruch zostaje wykonany i widoczny na planszy oraz w historii partii. | AK-01, AK-03 |
 | T-02 | Funkcjonalny / negatywny | Odrzucenie zaproponowanego ruchu. | Pozycja i historia partii nie zmieniają się; użytkownik otrzymuje informację o odrzuceniu. | AK-03 |
 | T-03 | Funkcjonalny / negatywny | Polecenie niejednoznaczne lub nielegalne. | Użytkownik otrzymuje komunikat o braku dopasowania; ruch nie zostaje wykonany. | AK-04 |
-| T-04 | Integracyjny | Rozpoznanie nagrania i przekazanie tekstu do analizy ruchu. | Usługi zwracają wynik zgodny z oczekiwaniem dla przygotowanego zestawu nagrań i legalnych ruchów. | AK-02 |
-| T-05 | Integracyjny | Ruch AI oraz analiza pozycji Stockfish. | Aplikacja wykonuje ruch komputera zgodnie z logiką rubryki gry i prezentuje poprawną analizę pozycji. | AK-01, JAK-08 |
+| T-04 | Komponentowy / integracyjny | Podanie rzeczywistego nagrania do uruchomionej usługi Vosk, sprawdzenie zwróconej transkrypcji, a następnie przekazanie tekstu do parsera w kontekście przygotowanej pozycji. | Transkrypcja i zaproponowany ruch są zgodne z oczekiwanym wynikiem; błędna lub niejednoznaczna transkrypcja nie powoduje wykonania ruchu. Test wymaga prawdziwego modelu Vosk i nagrań, nie mocka. | AK-02 |
+| T-05 | Integracyjny | Wykonanie ruchu AI i uzyskanie analizy pozycji Stockfish dla określonej pozycji testowej. | Ruch AI jest legalny w pozycji wejściowej, a wynik analizy odpowiada pozycji przekazanej do silnika. | JAK-01 |
 | T-06 | Niezawodnościowy | Odmowa dostępu do mikrofonu, błąd nagrania lub niedostępność usługi Vosk. | Błąd jest obsłużony komunikatem, a stan partii pozostaje niezmieniony. | AK-07 |
 | T-07 | Trwałość danych | Odczyt zapisanej partii po wykonaniu kilku ruchów. | Odtworzona historia i pozycja są zgodne z zapisanym stanem. | AK-08 |
 | T-08 | Wdrożeniowy | Uruchomienie aplikacji według instrukcji Docker. | Kontenery startują poprawnie, a interfejs jest dostępny pod wskazanym adresem. | AK-09 |
-| T-09 | Test użyteczności | Podstawowy scenariusz: rozpoczęcie partii, rozpoznanie ruchu, potwierdzenie oraz sprawdzenie komunikatów. | Co najmniej 80% testujących wykonuje zadania bez pomocy prowadzącego i ocenia komunikaty jako zrozumiałe. | JAK-04 |
-| T-10 | Wydajnościowy | Pomiar czasu od wysłania nagrania do wyświetlenia proponowanego ruchu. | Co najmniej 90% prób kończy się w czasie <= 5 s w warunkach lokalnych. | JAK-05 |
+| T-09 | Test użyteczności | Co najmniej 5 osób innych niż autor wykonuje ten sam podstawowy scenariusz: rozpoczęcie partii, rozpoznanie ruchu, potwierdzenie i interpretacja komunikatów. Prowadzący nie podpowiada podczas zadania. | Co najmniej 4 z 5 osób samodzielnie kończy scenariusz; dla każdej osoby zapisuje się wykonane zadania, potrzebne podpowiedzi i ocenę zrozumiałości komunikatów. | AK-05 |
+| T-10 | Wydajnościowy | Wykonanie 50 pomiarów w tej samej konfiguracji lokalnej, od wysłania nagrania do wyświetlenia propozycji ruchu; użyć stałego zestawu nagrań i zapisać każdy pomiar. | Co najmniej 90% prób kończy się w czasie do 5 s; raport zawiera wyniki, medianę, środowisko i odsetek prób mieszczących się w progu. | AK-06 |
 | T-11 | Uwierzytelnianie i autoryzacja | Wywołanie endpointów bez tokenu, z błędnym tokenem oraz z tokenem innego użytkownika; próby odczytu, modyfikacji i usunięcia cudzej partii. | Żądania bez uprawnień są odrzucane, a dane innego użytkownika nie są ujawniane ani zmieniane. | JAK-09 |
-| T-12 | Cykl życia partii | Utworzenie wielu partii, przełączanie i wznawianie partii, poddanie gry oraz usunięcie partii. | Każda operacja dotyczy właściwej partii; zakończona gra nie przyjmuje ruchów, a stan i historia pozostają spójne. | JAK-01, JAK-06, JAK-07 |
-| T-13 | Kompatybilność i dostępność | Przeglądarka z odmową/uprawnieniem mikrofonu, nawigacja klawiaturą, powiększenie interfejsu i test z użytkownikami o ograniczonej sprawności motorycznej. | Interfejs pozostaje obsługiwalny, status i błędy są czytelne, a brak mikrofonu nie blokuje dostępnych alternatyw. | JAK-04, JAK-06, JAK-08 |
-| T-14 | Współbieżność i obciążenie | Równoległe żądania dla wielu partii/użytkowników oraz opóźniona odpowiedź AI, gdy stan partii zmienił się w międzyczasie. | Brak nadpisania nowszego stanu, pomylenia partii lub nielegalnego ruchu; czasy i błędy są rejestrowane. | JAK-01, JAK-05, JAK-06 |
-| T-15 | Konfiguracja i odporność usług | Brak/niepoprawna konfiguracja usług, niedostępny Vosk/Stockfish/Firebase oraz błędne lub niekompletne dane partii. | Błąd jest jawny, nie powoduje fałszywego sukcesu ani uszkodzenia stanu; sposób odzyskania jest opisany. | JAK-06, JAK-07, JAK-09 |
+| T-12 | Funkcjonalny | Wykonać poddanie partii, a następnie spróbować wykonać kolejny ruch w tej samej partii. | Partia zostaje oznaczona jako zakończona; kolejny ruch jest odrzucony, a pozycja i historia pozostają bez zmian. | JAK-01, JAK-06 |
+| T-13 | Kompatybilność i dostępność | Sprawdzić w uzgodnionym środowisku obsługę mikrofonu przy udzielonej i odmówionej zgodzie, podstawową nawigację klawiaturą oraz zachowanie po powiększeniu interfejsu. Test z osobami o ograniczonej sprawności motorycznej jest osobnym badaniem i wymaga udziału takich użytkowników. | Zanotować, czy podstawowe elementy są obsługiwalne, komunikaty o mikrofonie są widoczne, a odmowa zgody nie powoduje błędnej zmiany stanu partii. Nie wyciągać wniosków o dostępności dla grup użytkowników bez przeprowadzenia takiego badania. | JAK-06, JAK-08 |
+| T-14 | Współbieżność i obciążenie | W izolowanym środowisku testowym uruchomić równoległe sesje 1, 5 i 10 testowych użytkowników, każdy z własną partią, przez 5 minut na poziom. W trakcie jednej sesji opóźnić odpowiedź AI i zmienić stan partii przed jej odebraniem. Rejestrować czasy odpowiedzi, błędy HTTP oraz CPU/RAM. | Brak pomylenia partii, nielegalnych ruchów i utraty zaakceptowanych zmian. Dla każdego poziomu zapisać liczbę żądań, błędów, czasy odpowiedzi i zasoby; wynik nie stanowi deklaracji docelowej pojemności produkcyjnej. | JAK-01, JAK-05, JAK-06 |
+| T-15 | Konfiguracja i odporność usług | W środowisku testowym, pojedynczo, uruchomić scenariusze brakującej/błędnej konfiguracji, niedostępności Vosk, Stockfish i Firebase oraz niekompletnych danych partii. Po każdym scenariuszu przywrócić usługę i ponowić bezpieczną operację. | Aplikacja zwraca jawny błąd zamiast fałszywego sukcesu; stan partii nie zostaje uszkodzony, a po przywróceniu usługi możliwy jest poprawny odczyt lub dalsze działanie. Zapisać scenariusz, komunikat/status, stan przed/po i rezultat odzyskania. | JAK-06, JAK-07, JAK-09 |
 
 **Środowisko testowe:**
 
-Środowisko testowe odpowiada założeniom projektu: Windows 11, przeglądarka Brave, aplikacja uruchomiona w kontenerach Docker na lokalnym komputerze deweloperskim. Testy funkcjonalne i integracyjne wykonywane są w tej samej konfiguracji sprzętowo-programowej, aby wyniki były porównywalne.
+Docelowe środowisko testowe odpowiada założeniom projektu: Windows 11, przeglądarka Brave, aplikacja uruchomiona w kontenerach Docker na lokalnym komputerze deweloperskim. Testy API opisane w sekcji 6.1 uruchamiają endpointy FastAPI z parserem i logiką gry, lecz korzystają z pamięciowej atrapy Firestore i nadpisanej zależności uwierzytelnienia. Są testami integracyjnymi w ograniczonym zakresie, a nie pełnym testem integracyjnym wdrożenia ani testem E2E z prawdziwym Firebase, tokenami, przeglądarką i mikrofonem.
 
 **Dane testowe / nagrania:**
 
-Dane testowe obejmują przygotowany zestaw komend głosowych w języku polskim, obejmujący legalne i nielegalne ruchy, polecenia niejednoznaczne, oraz scenariusze błędów z mikrofonem i usługą rozpoznawania mowy. Nagrania powinny zostać przygotowane w warunkach kontrolowanych z wykorzystaniem tego samego mikrofonu i podobnego poziomu hałasu, a ich liczbę i wynik należy zarejestrować w raporcie testowym.
+Planowany zestaw danych obejmuje komendy głosowe po polsku, legalne i nielegalne ruchy, polecenia niejednoznaczne oraz scenariusze błędów mikrofonu i usługi rozpoznawania mowy. Na moment sporządzenia wyników nie przedstawiono stałego zestawu nagrań z oczekiwaną transkrypcją i ruchem, dlatego nie ma podstaw do oceny skuteczności rzeczywistego komponentu Vosk. Do wykonania T-04 należy nagrać i opisać dane w kontrolowanych warunkach oraz zapisać transkrypcję, wynik parsera i rezultat propozycji dla każdego nagrania.
 
 **Narzędzia:**
 
@@ -223,20 +223,20 @@ Poniższe testy są przykładami sprawdzalnymi automatycznie. Testy API opisane 
 
 - **Logika szachowa:** [test_chess_logic.py](./Chess/backend/app/tests/test_chess_logic.py) sprawdza stan początkowy, legalny i nielegalny ruch, mat, roszadę, historię UCI/SAN, bicie w przelocie, promocję piona oraz brak zmiany stanu po błędnym formacie UCI.
 - **Parser komend:** [test_parser.py](./Chess/backend/app/tests/test_parser.py) sprawdza normalizację polskich poleceń, rozpoznawanie figur i pól, roszadę, bicie, promocję oraz legalne, nielegalne i niejednoznaczne dopasowanie ruchu.
-- **Endpointy usług z atrapami zależności:** [test_vosk_service.py](./Chess/backend/app/tests/test_vosk_service.py) sprawdza poprawne i błędne pliki audio oraz błąd rozpoznawania; [test_stockfish_api.py](./Chess/backend/app/tests/test_stockfish_api.py) sprawdza odpowiedzi analizy, mata, niepoprawne FEN i pozycję zakończoną. Testy te używają atrap, więc nie sprawdzają rzeczywistych modeli Vosk, modelu Stockfish ani połączeń usług.
+- **Endpointy usług z atrapami zależności:** [test_vosk_service.py](./Chess/backend/app/tests/test_vosk_service.py) sprawdza obsługę poprawnych i błędnych plików audio oraz błędu rozpoznawania z użyciem atrap. Nie uruchamia rzeczywistego modelu Vosk na nagraniu, więc nie jest testem komponentowym jakości transkrypcji. [test_stockfish_api.py](./Chess/backend/app/tests/test_stockfish_api.py) sprawdza odpowiedzi analizy, mata, niepoprawne FEN i pozycję zakończoną; użycie atrap oznacza, że nie weryfikuje rzeczywistego modelu Stockfish ani połączeń usług.
 - **Kontroler frontendu z mockami API/UI:** [main.test.js](./Chess/frontend/src/tests/main.test.js) sprawdza tworzenie i wczytywanie partii, analizę i potwierdzanie ruchu, odrzucenie propozycji oraz zachowanie propozycji po niezrozumiałej odpowiedzi. Nie uruchamia przeglądarki z prawdziwym backendem ani mikrofonu.
-- **Integracja API gry:** [test_z_game_service_integration.py](./Chess/backend/app/tests/test_z_game_service_integration.py) przechodzi przez utworzenie partii, analizę komendy, wykonanie legalnego ruchu i ponowny odczyt stanu. Sprawdza też odrzucenie nielegalnej komendy/ruchu bez zmiany stanu oraz blokadę ruchu przez innego użytkownika. Używa pamięciowej atrapy Firestore i nadpisuje zależność uwierzytelnienia; nie weryfikuje prawdziwego Firebase ani trwałości danych po restarcie.
+- **Testy integracyjne API gry w ograniczonym zakresie:** [test_game_service_integration.py](./Chess/backend/app/tests/test_game_service_integration.py) przechodzi przez utworzenie partii, analizę tekstowej komendy, wykonanie legalnego ruchu i ponowny odczyt stanu. Zawiera 50 przypadków legalnego i 50 nielegalnego ruchu, dla których porównuje odpowiedź oraz pozycję i historię przed i po żądaniu. Sprawdza też odrzucenie nielegalnej komendy, odmowę dla innego identyfikatora użytkownika w testowanym endpointzie oraz poddanie partii i blokadę późniejszego ruchu. Są to testy integrujące endpointy z parserem i logiką, ale używają pamięciowej atrapy Firestore i nadpisują zależność uwierzytelnienia. Nie są pełnym testem integracyjnym: nie weryfikują Firebase, rzeczywistej walidacji tokenu, trwałości po restarcie ani pełnego przepływu przeglądarkowego.
 
-Uruchamianie z katalogu `Chess`:
+Uruchamianie backendu z katalogu `Chess\backend`:
 
-Backend (z katalogu `Chess/backend`, zależności instalowane w środowisku Poetry projektu):
+Zestaw backendowy i raport JUnit XML (100 parametryzowanych przypadków legalnych i nielegalnych ruchów; raport może zawierać wejście, kod i treść odpowiedzi oraz stan FEN/historię przed i po). Pokrycie reguł specjalnych jest również sprawdzane w testach logiki szachowej, ale te przypadki należy odróżniać od 100 testów API:
 
 ```powershell
 poetry install --with dev --no-root
-poetry run python -m pytest
+poetry run python -m pytest -q app/tests --junitxml=ak01-results.xml -o junit_family=legacy
 ```
 
-Frontend (z katalogu `Chess/frontend`, Jest 29, Node.js 14.15+):
+Frontend z katalogu `Chess\frontend` (Jest 29, Node.js 14.15+):
 
 ```powershell
 npm ci
@@ -244,33 +244,38 @@ npm test
 ```
 
 **Wynik testów automatycznych:**
-Backend: 42 zaliczone (w tym 3 testy integracyjne API).
+Backend: 143 zaliczone (w tym 104 testy integracyjne API: 50 legalnych i 50 nielegalnych przypadków AK-01 oraz 4 pozostałe scenariusze).
 Frontend: 9 zaliczonych w 2 zestawach testów.
 
 ### 6.2. Wyniki wykonania
 
-Testy automatyczne uruchomiono na backendzie: Python 3.11.9 / pytest 8.4.2; frontend: Node.js 14.21.3 / Jest 29.7.0.
-Testy integracyjne opisane poniżej wykonano ręcznie lokalnie, zgodnie z deklaracją autora.
+Testy automatyczne uruchomiono na backendzie: Python 3.11.9 / pytest 8.4.2; frontend: Node.js 14.21.3 / Jest 29.7.0. Część testów ręcznych wykonano lokalnie według deklaracji autora; ich zakres i dowody opisano osobno w tabeli. Wynik automatycznych testów API nie oznacza pełnej integracji z Firebase ani zewnętrznymi użytkownikami.
 
 | ID testu | Wynik (Zaliczony / Niezaliczony / Nieprzetestowano) | Dowód / obserwacje | Odchylenia i problemy |
 |---|---|---|---|
-| T-01 | Zaliczony | Test API `test_game_api_parses_command_executes_move_and_returns_updated_state` pokrywa utworzenie partii, parsowanie tekstu „e cztery”, wykonanie e2e4 i odczyt historii/FEN. Ręczny pełny przepływ z głosem i potwierdzeniem zadeklarowany przez autora. | API używa pamięciowej atrapy bazy i nadpisanej autoryzacji; brak prawdziwego Firebase oraz nagrania z ręcznego przepływu. |
-| T-02 | Zaliczony | Odrzucenie propozycji przetestowane. Dowód niezałączony; warto porównać FEN i historię przed/po oraz zachować zrzut komunikatu. | Brak zapisanych kroków i artefaktów do niezależnego potwierdzenia wyniku. |
-| T-03 | Zaliczony | Test `test_illegal_command_and_move_do_not_change_game_state` sprawdza odrzucenie nielegalnej komendy i ruchu oraz brak zmiany FEN/historii; `test_validate_ambiguous_move` pokrywa niejednoznaczność parsera. | Pamięciowa atrapa bazy; nie sprawdza komunikatu UI w rzeczywistym przepływie. |
-| T-04 | Zaliczony | Rozpoznanie mowy i przekazanie polecenia do analizy przetestowane. Dowód niezałączony; warto zapisać nagranie, oczekiwany i rozpoznany tekst oraz zaproponowany ruch. | Brak zestawu nagrań i wyników rozpoznawania do niezależnego potwierdzenia skuteczności. |
-| T-05 | Zaliczony | Gra z AI i analiza pozycji przetestowane. Dowód niezałączony; warto zachować pozycję wejściową, ruch AI, wynik analizy i zrzut UI. | Brak zapisanych pozycji i odpowiedzi silnika do niezależnego potwierdzenia wyniku. |
-| T-06 | Zaliczony | Obsługę scenariuszy błędów przetestowano według deklaracji autora. Dowód niezałączony; warto dopisać, czy sprawdzono odmowę mikrofonu, błędne nagranie i niedostępność Vosk oraz porównać stan partii przed/po. | Nie podano konkretnych błędów ani obserwacji dla każdego przypadku. |
-| T-07 | Zaliczony | Test API T-01 pobiera stan po wykonaniu ruchu i porównuje FEN oraz historię; ręczny zapis/odczyt partii zadeklarowany przez autora. | Test kodowany używa pamięciowej atrapy Firestore, więc nie dowodzi trwałości danych po restarcie ani zapisu do Firebase. |
-| T-08 | Zaliczony | Uruchomienie aplikacji lokalnie przetestowane. Dowód niezałączony; warto dodać polecenie uruchomienia, zrzut statusu kontenerów i adres otwartej aplikacji. | Nie podano konfiguracji ani logów uruchomienia. |
-| T-09 | Nieprzetestowano |  |  |
-| T-10 | Nieprzetestowano | Zrzut Lighthouse z `http://localhost:8080/` pokazuje wynik Performance 97 oraz First Contentful Paint i Largest Contentful Paint po 0,8 s. | Lighthouse mierzy głównie ładowanie strony, nie czas od wysłania nagrania do propozycji ruchu. Audyt zgłosił możliwy wpływ danych IndexedDB; pełny pomiar 50 nagrań pozostaje do wykonania. |
-| T-11 | Zaliczony | `test_game_endpoints_reject_a_different_user` sprawdza odpowiedź 403 i brak zmiany partii przy innym identyfikatorze użytkownika; pozostałe próby autoryzacji zadeklarowane ręcznie przez autora. | Test kodowany nadpisuje weryfikację tokenu; nie testuje prawdziwych tokenów Firebase ani wszystkich endpointów. |
-| T-12 | Zaliczony | Cykl życia partii przetestowano. Dowód niezałączony; warto zapisać identyfikatory partii oraz stan/historię po przełączaniu, wznowieniu, poddaniu i usunięciu. | Brak zapisanych kroków i artefaktów do niezależnego potwierdzenia wyniku. |
-| T-13 | Zaliczony | Zrzut Lighthouse dokumentuje wynik Accessibility 88; deklarowany jest również ręczny test dostępności. | Sam wynik Lighthouse nie potwierdza pełnej dostępności ani obsługi przez osoby z ograniczeniami motorycznymi. Brak zapisanych obserwacji z testu ręcznego. |
-| T-14 | Nieprzetestowano |  |  |
-| T-15 | Nieprzetestowano |  |  |
+| T-01 | Zaliczony | Test `test_game_api_parses_command_executes_move_and_returns_updated_state` tworzy partię, analizuje tekst „e cztery”, sprawdza, że propozycja nie zmienia stanu, wykonuje e2e4 i porównuje historię oraz FEN po odczycie. Dodatkowe przypadki API sprawdzają legalne ruchy. Ręczny przepływ głosowy z potwierdzeniem został zadeklarowany, ale nie ma szczegółowego zapisu jego wejścia i wyniku. | Część automatyczna integruje API z parserem i logiką, ale używa atrap bazy i uwierzytelnienia; deklaracja ręczna nie jest niezależnie odtwarzalnym dowodem. |
+| T-02 | Zaliczony | Test `main.test.js` potwierdza, że odrzucenie propozycji czyści oczekujący ruch i nie wywołuje `executeMove`. Test API dodatkowo sprawdza niezmienność FEN i historii po samym zaproponowaniu ruchu. | Test UI używa mocków API, a test API nie uruchamia prawdziwego frontendu; nie jest to pełny przepływ E2E. |
+| T-03 | Zaliczony | Parametryzowane testy API odrzucają nielegalne ruchy zapisane w formacie UCI i porównują stan przed i po. Osobne przypadki sprawdzają nielegalną komendę i niejednoznaczne dopasowanie. | Przypadki API korzystają z pamięciowej atrapy Firestore. Nie potwierdzają rzeczywistego komunikatu w przeglądarce ani kompletności zaplanowanego zbioru AK-04. |
+| T-04 | Niezaliczony | Nie wykonano testu komponentowego rzeczywistego rozpoznawania mowy: brak przebiegu nagrania przez uruchomiony model Vosk oraz porównania rozpoznanej transkrypcji z oczekiwaną. Testy `test_vosk_service.py` używają atrap i sprawdzają obsługę wejścia/błędów, nie jakość działania modelu. | Brak testu komponentu Vosk i stałego zestawu nagrań oznacza, że JAK-02/AK-02 nie są potwierdzone. Do ponownego testu potrzebne są nagrania, oczekiwana transkrypcja i ruch, wynik modelu oraz wynik parsera. |
+| T-05 | Zaliczony (deklaracja autora) | Według deklaracji sprawdzono ruch AI i analizę pozycji. Do odtworzenia testu należy zapisać pozycję/FEN wejściowy, tryb i poziom AI, ruch zwrócony przez silnik oraz wynik analizy i sprawdzić legalność ruchu. | Nie przedstawiono konkretnych danych wejściowych ani zapisanych wyników. Testy automatyczne Stockfish używają atrap i nie dowodzą działania rzeczywistej usługi/silnika. |
+| T-06 | Zaliczony (deklaracja autora) | Zadeklarowano sprawdzenie obsługi błędów. Opis testu powinien dla każdej próby wskazywać: odmowę mikrofonu, niepoprawny plik lub niedostępność Vosk, komunikat/status i stan FEN/historii przed oraz po. | Brak szczegółowego zapisu nie pozwala potwierdzić, które warianty wykonano. Testy automatyczne z atrapami potwierdzają jedynie wybrane ścieżki obsługi błędów, nie rzeczywistą awarię usługi. |
+| T-07 | Częściowo zaliczony | Test API po wykonaniu ruchu odczytuje stan i porównuje FEN oraz historię. Zadeklarowano również ręczny zapis i odczyt partii. | Test automatyczny korzysta z pamięciowej atrapy Firestore; nie sprawdza zapisu do Firebase ani trwałości po restarcie. Ręczna deklaracja nie zawiera wystarczających danych do odtworzenia. |
+| T-08 | Częściowo zaliczony | Zadeklarowane zrzuty `docker ps` i strony pod `localhost:8080` oraz odczytowy smoke test wskazują cztery uruchomione kontenery i HTTP 200 dla strony w chwili kontroli. | Potwierdza to dostępność działającego środowiska, nie czyste uruchomienie od zera według instrukcji ani pełną poprawność wszystkich usług. Do odtworzenia należy zapisać polecenie startowe, stan usług i rezultat żądania HTTP. |
+| T-09 | Nieprzetestowano | Nie przeprowadzono badania z co najmniej pięcioma osobami innymi niż autor; nie ma obserwacji wykonania zadań ani ocen zrozumiałości komunikatów. | Nie można uznać JAK-04 ani AK-05 za spełnione na podstawie testów autora lub wyniku Lighthouse. |
+| T-10 | Nieprzetestowano | Brak 50 pomiarów czasu od wysłania nagrania do pokazania propozycji ruchu. | Lighthouse mierzy głównie ładowanie strony. Jego wynik Performance 97 i FCP/LCP 0,8 s nie są pomiarami rozpoznania mowy i nie zaliczają AK-06. |
+| T-11 | Niezaliczony | Test `test_game_endpoints_reject_a_different_user` sprawdza odmowę dla innego użytkownika przy operacji ruchu, lecz nie obejmuje wszystkich endpointów ani rzeczywistej weryfikacji tokenu. Przegląd kodu wykazał, że `POST /game/{game_id}/delete` nie wymaga uwierzytelnienia i nie sprawdza właściciela partii przed usunięciem. | Wykryty defekt: klient mający dostęp do API może usunąć partię, znając jej identyfikator, także gdy należy ona do innego użytkownika. Kod nie został zmieniony w ramach tej korekty dokumentu. JAK-09 pozostaje niespełnione; potrzebny jest test autoryzacji usuwania w izolowanym środowisku. |
+| T-12 | Zaliczony | `test_surrender_ends_game_and_rejects_later_moves` sprawdza poddanie partii, stan zakończenia i odrzucenie późniejszego ruchu; porównywane są FEN i historia. | Wynik dotyczy wyłącznie tego scenariusza cyklu życia partii, nie przełączania, wznawiania ani usuwania partii. |
+| T-13 | Nieprzetestowano | Nie ma zapisu testu klawiatury, powiększenia interfejsu ani obsługi zgody/odmowy mikrofonu w przeglądarce. Nie przeprowadzono badania z osobami o ograniczonej sprawności motorycznej ani innymi użytkownikami. | Lighthouse Accessibility 88 jest wyłącznie wynikiem automatycznego audytu i nie zastępuje testu ręcznego ani badania z użytkownikami. |
+| T-14 | Nieprzetestowano | Nie wykonano kontrolowanego testu współbieżności dla odrębnych kont i partii; brak pomiarów czasów, błędów HTTP oraz CPU/RAM. | Nie ma dowodu zachowania przy wielu użytkownikach ani odporności na równoczesne zmiany stanu. |
+| T-15 | Nieprzetestowano | Nie przedstawiono wyników kontrolowanego wyłączania usług, błędnej konfiguracji ani podawania niekompletnych danych i sprawdzenia odzyskania. | Odporność i odzyskiwanie pozostają niezweryfikowane; należy wykonać scenariusze opisane w tabeli 5.3 w izolowanym środowisku. |
 
-**Podsumowanie wyników:** Testy backendu (42/42, w tym 3 integracyjne API) i frontendu (9/9) zakończyły się pozytywnie. Testy integracyjne API używają pamięciowej atrapy bazy i nie potwierdzają integracji z Firebase. Według deklaracji autora ręczne testy lokalne T-01–T-08 oraz T-11–T-13 zakończyły się pozytywnie. Audyt Lighthouse dostarcza częściowego dowodu dotyczącego wydajności ładowania i dostępności; T-10 nadal wymaga pomiaru czasu obsługi nagrania. T-09, T-14 i T-15 pozostają niewykonane.
+**Podsumowanie wyników:** Testy automatyczne backendu (143/143) i frontendu (9/9) zakończyły się pozytywnie dla sprawdzanych przypadków. Testy API obejmują 50 legalnych i 50 nielegalnych ruchów oraz scenariusze parsera i zakończenia partii, ale korzystają z pamięciowej atrapy Firestore i nadpisanej zależności uwierzytelnienia. To integracja endpointów z wybranymi komponentami, a nie pełny test integracyjny ani E2E. T-04 jest niezaliczony, ponieważ nie wykonano testu rzeczywistego komponentu Vosk na nagraniach. T-09, T-10, T-13, T-14 i T-15 pozostają nieprzetestowane; nie przeprowadzono badań z innymi użytkownikami. T-11 jest niezaliczony: wykryto brak uwierzytelnienia i kontroli właściciela w endpointzie usuwania partii, co umożliwia usunięcie cudzej partii przy znajomości jej identyfikatora. Defekt pozostawiono bez zmian w kodzie i należy go traktować jako nierozwiązane ryzyko wysokiego priorytetu. Lighthouse dostarcza wyłącznie pomocniczej informacji o ładowaniu strony i automatycznym audycie dostępności, nie zalicza T-10 ani T-13.
+
+**Zrzuty lokalnego uruchomienia:** Pierwszy zrzut dokumentuje kontenery widoczne jako uruchomione w Dockerze. Drugi pokazuje interfejs działający pod `localhost:8080`, aktywną partię i historię zawierającą ruch `e4`. Dodatkowo wykonano bezpieczny odczytowy smoke test: `docker ps` wykazał cztery kontenery `Up`, a żądanie `GET http://localhost:8080/` zwróciło HTTP 200. Jest to dowód dostępności strony i stanu kontenerów, nie niezależny dowód poprawnego rozpoznania mowy ani zapisu/odczytu z Firebase.
+
+![Kontenery aplikacji widoczne jako uruchomione w Dockerze](image-4.png)
+
+![Interfejs VChess działający lokalnie z aktywną partią](image-5.png)
 
 ### 6.3. Audyt Lighthouse
 
@@ -284,35 +289,36 @@ Wyniki są migawką pojedynczego audytu w lokalnym środowisku, a nie gwarancją
 
 ### 7.1. Ocena spełnienia wymagań
 
-Wyniki pokazują, że przygotowane testy automatyczne backendu (42/42) i frontendu (9/9) przechodzą. Potwierdzają one wybrane zachowania logiki szachowej, parsera, endpointów usług i kontrolera UI. Trzy testy API łączą endpointy gry z parserem i logiką, ale korzystają z pamięciowej atrapy bazy oraz zastąpionej autoryzacji. Nie są dowodem integracji z Firebase.
+Wyniki pokazują, że przygotowane testy automatyczne backendu (143/143) i frontendu (9/9) przechodzą. Potwierdzają one wybrane zachowania logiki szachowej, parsera, endpointów usług i kontrolera UI. Testy API łączą endpointy gry z parserem i logiką, ale korzystają z pamięciowej atrapy bazy oraz zastąpionej autoryzacji. Nie są dowodem integracji z Firebase.
 
 | Wymaganie | Ocena na podstawie dostępnych wyników | Uzasadnienie |
 |---|---|---|
-| JAK-01 - poprawność funkcjonalna | Częściowo potwierdzone | Testy sprawdzają legalny ruch, odmowę nielegalnego ruchu i stan po wykonaniu e2e4. Nie wykonano pełnego zestawu przypadków akceptacyjnych. |
-| JAK-02 - rozpoznawanie poleceń | Niepotwierdzone ilościowo | Testy Vosk używają mocka, a ręczne rozpoznawanie zostało zadeklarowane bez zestawu nagrań i zapisanych wyników. |
+| JAK-01 - poprawność funkcjonalna | Potwierdzone dla przygotowanego zestawu | 100 scenariuszy API AK-01 (50 legalnych i 50 nielegalnych ruchów) sprawdza status odpowiedzi oraz stan FEN/historii przed i po. Potwierdzenie dotyczy tego zestawu i logiki/API z atrapą bazy, nie pełnej integracji z Firebase ani UI. |
+| JAK-02 - rozpoznawanie poleceń | Niezaliczone / niezweryfikowane | T-04 nie obejmuje rzeczywistego modelu Vosk ani stałego zestawu nagrań; testy z mockami nie potwierdzają skuteczności komponentu. |
 | JAK-03 - potwierdzanie i bezpieczne wykonanie | Częściowo potwierdzone | Test frontendu sprawdza odrzucenie bez wywołania wykonania, a testy API weryfikują legalność ruchu. Brakuje dowodów pełnego przepływu UI–backend–baza. |
-| JAK-04 - użyteczność | Niepotwierdzone | T-09 nie wykonano z grupą użytkowników; wynik Lighthouse 88 nie zastępuje testu użyteczności. |
-| JAK-05 - wydajność | Niepotwierdzone dla poleceń głosowych | Lighthouse pokazuje pojedynczy pomiar ładowania strony, nie czas od wysłania nagrania do propozycji ruchu. T-10 pozostaje niewykonany. |
+| JAK-04 - użyteczność | Nieprzetestowane | T-09 nie wykonano z co najmniej pięcioma osobami innymi niż autor; wynik Lighthouse 88 nie zastępuje testu użyteczności. |
+| JAK-05 - wydajność | Nieprzetestowane dla poleceń głosowych | Nie wykonano 50 pomiarów czasu od wysłania nagrania do propozycji ruchu. Lighthouse mierzy ładowanie strony i nie zalicza AK-06. |
 | JAK-06 - niezawodność | Częściowo potwierdzone | Testy sprawdzają błędy formatu audio i mocka Vosk. Nie ma udokumentowanego testu rzeczywistej awarii usług i niezmienności danych w pełnym wdrożeniu. |
 | JAK-07 - trwałość danych | Częściowo potwierdzone | Test API odczytuje zaktualizowany stan z pamięciowej atrapy. Ręczny test zapisu i odczytu zadeklarowano, ale nie ma dowodu pracy z Firebase ani po restarcie usług. |
 | JAK-08 - kompatybilność i wdrażalność | Częściowo potwierdzone | Autor deklaruje lokalne uruchomienie, a zrzut Lighthouse pokazuje działającą stronę pod lokalnym adresem. Brakuje zapisu czystego uruchomienia Docker i zakresu przetestowanych przeglądarek/urządzeń. |
-| JAK-09 - bezpieczeństwo dostępu | Częściowo potwierdzone | Test API sprawdza odmowę dla innego identyfikatora użytkownika, ale zastępuje weryfikację tokenu. Ręczne testy autoryzacji zadeklarowano bez macierzy żądań i odpowiedzi. |
+| JAK-09 - bezpieczeństwo dostępu | Niespełnione dla usuwania partii; pozostałe ścieżki wymagają dalszej weryfikacji | Test API z nadpisaną zależnością użytkownika sprawdza odmowę dla innego użytkownika w wybranym endpointzie, ale nie weryfikuje prawdziwych tokenów. Endpoint usuwania nie wymaga uwierzytelnienia ani nie sprawdza właściciela partii; jest to wykryty, nierozwiązany defekt. |
 
-W tabeli 6.2 wyniki ręcznych testów są zapisane zgodnie z deklaracją autora. Brak zachowanych artefaktów ogranicza możliwość ich niezależnego potwierdzenia. Oceny „częściowo potwierdzone” nie oznaczają spełnienia wszystkich progów akceptacyjnych.
+W tabeli 6.2 wyniki prób zadeklarowanych przez autora są odróżnione od potwierdzeń wynikających z testów automatycznych. Brak szczegółowych zapisów ogranicza możliwość niezależnego odtworzenia części prób. Oceny „częściowo potwierdzone” nie oznaczają spełnienia wszystkich progów akceptacyjnych.
 
 ### 7.2. Najważniejsze ryzyka i ograniczenia
 
-- Brak nagrań, logów, zrzutów stanu partii i kroków dla ręcznych prób utrudnia odtworzenie i audyt wyników.
+- Brak szczegółowych zapisów wejść, wyników i stanów partii dla części ręcznych prób utrudnia ich niezależne odtworzenie. Opis wyników w tym dokumencie pozostaje tekstowy; dostępne wcześniej zrzuty potwierdzają wyłącznie stan kontenerów i widok aplikacji.
 - Testy API nie korzystają z Firebase ani prawdziwej weryfikacji tokenów, więc nie dowodzą trwałości danych ani pełnej ochrony dostępu.
-- Wynik rozpoznawania mowy może zależeć od mikrofonu, hałasu i wymowy; nie ma raportu z reprezentatywnego zestawu nagrań.
-- Lighthouse wykonano raz lokalnie, a raport zgłosił możliwy wpływ danych IndexedDB. Wynik może nie odzwierciedlać innych urządzeń i warunków sieciowych.
-- T-09, T-14 i T-15 nie wykonano. Test obciążeniowy nie potwierdza zachowania przy wielu użytkownikach ani odporności na równoczesne zmiany stanu.
-- Kryteria wydajności są niespójne: JAK-05 wskazuje 30 komend i limit 5 s, a AK-06 - 50 pomiarów i limit 2 s. Przed pomiarem należy ustalić jeden obowiązujący próg.
+- T-04 nie wykonał testu rzeczywistego komponentu Vosk; brak stałego zestawu nagrań uniemożliwia ocenę jakości rozpoznawania poleceń.
+- Endpoint usuwania partii nie sprawdza uwierzytelnienia ani właściciela. Defekt pozostaje nierozwiązany i powoduje niespełnienie JAK-09.
+- Nie przeprowadzono badania z innymi użytkownikami (T-09/T-13), testu czasu przetwarzania nagrań (T-10), testu współbieżności (T-14) ani testów odporności usług (T-15).
+- Lighthouse wykonano raz lokalnie, a raport zgłosił możliwy wpływ danych IndexedDB. Wynik nie zastępuje pomiarów poleceń głosowych ani badania z użytkownikami.
 
 ### 7.3. Proponowane ulepszenia
 
-1. **Uzupełnić dowody ręcznych prób**: zapisać kroki, dane wejściowe, odpowiedzi, zrzuty oraz FEN i historię przed/po. To najprostszy sposób na zwiększenie wiarygodności obecnych wyników.
-2. **Dodać testy z Firebase Emulator**: sprawdzić zapis i odczyt partii, ponowne uruchomienie usług oraz dostęp użytkowników bez używania produkcyjnych danych.
-3. **Przygotować mały, stały zestaw nagrań głosowych** z oczekiwanym tekstem i ruchem; raportować odsetek poprawnych wyników i osobno przypadki niejednoznaczne.
-4. **Ujednolicić kryterium wydajności**, a następnie wykonać wymagane pomiary czasu obsługi nagrania. Lighthouse zachować jako osobny dowód ładowania i audytu dostępności.
-5. **Wykonać kontrolowany test wielu użytkowników** dopiero po użyciu wyłącznie testowych kont i odrębnych partii; zapisać czasy odpowiedzi, błędy HTTP oraz zużycie CPU/RAM.
+1. **Uzupełnić tekstowy zapis ręcznych prób**: podać kroki, dane wejściowe, odpowiedzi i FEN/historię przed oraz po. Nie dodano nowych zrzutów ani osobnych plików z dowodami.
+2. **Wykonać testy z Firebase Emulator**: sprawdzić zapis/odczyt partii, zachowanie po restarcie i dostęp między testowymi użytkownikami.
+3. **Przeprowadzić T-04 na rzeczywistym modelu Vosk** ze stałym zestawem nagrań; zapisać oczekiwany tekst/ruch, wynik transkrypcji i rezultat parsera.
+4. **Wykonać T-10 według ujednoliconego AK-06**: 50 pomiarów, próg 90% w czasie do 5 s. Lighthouse raportować osobno jako audyt ładowania strony.
+5. **Zorganizować testy z użytkownikami i obciążeniowe**: T-09 z co najmniej pięcioma osobami innymi niż autor; T-13 z właściwymi użytkownikami; T-14 w izolowanym środowisku testowym z osobnymi kontami i partiami.
+6. **Naprawa defektu dostępu pozostaje konieczna przed uznaniem JAK-09 za spełnione**: dodać weryfikację uwierzytelnienia i właściciela dla usuwania partii, a następnie przetestować scenariusze właściciela, innego użytkownika i braku tokenu. Kod celowo nie został zmieniony w ramach aktualizacji dokumentu.

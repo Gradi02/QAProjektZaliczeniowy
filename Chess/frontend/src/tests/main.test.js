@@ -210,6 +210,7 @@ describe('Główny kontroler gry (Main Controller)', () => {
             expect(ui.updateVoiceStatusPanel).toHaveBeenCalledWith('confirmation', expect.objectContaining({
                 move: 'e4'
             }));
+            expect(api.executeMove).not.toHaveBeenCalled();
         });
 
         it('powinien obsłużyć potwierdzenie ruchu ("tak")', async () => {
