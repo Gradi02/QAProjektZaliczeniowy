@@ -4,6 +4,7 @@ import wave
 import pytest
 from unittest.mock import MagicMock, patch
 from fastapi.testclient import TestClient
+from app.config import config_loader as real_config_loader
 
 patcher_os = patch('os.path.exists', return_value=True)
 patcher_os.start()
@@ -18,6 +19,7 @@ mock_config_loader.get_vosk_grammar.return_value = "[]"
 
 from app.speech_service.main import app
 patcher_os.stop()
+sys.modules['app.config.config_loader'] = real_config_loader
 client = TestClient(app)
 
 

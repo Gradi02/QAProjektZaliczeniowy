@@ -59,3 +59,30 @@ def test_game_from_history():
     assert len(game.history_uci) == 2
     assert game.board.piece_at(chess.E4).symbol() == 'P'
     assert game.board.piece_at(chess.E5).symbol() == 'p'
+
+def test_en_passant_capture_updates_board_and_history(new_game):
+    for move in ["e2e4", "a7a6", "e4e5", "d7d5"]:
+        assert new_game.make_move(move) is True
+
+    assert new_game.make_move("e5d6") is True
+
+    assert new_game.board.piece_at(chess.D6).symbol() == 'P'
+    assert new_game.board.piece_at(chess.D5) is None
+    assert new_game.history_uci[-1] == "e5d6"
+
+def test_pawn_can_promote_to_queen():
+    game = ChessGame()
+    game.board = chess.Board("7k/P7/8/8/8/8/8/7K w - - 0 1")
+
+    assert game.make_move("a7a8q") is True
+    assert game.board.piece_at(chess.A8) == chess.Piece(chess.QUEEN, chess.WHITE)
+    assert game.history_uci == ["a7a8q"]
+
+def test_malformed_move_does_not_change_game_state(new_game, capsys):
+    initial_fen = new_game.board.fen()
+
+    assert new_game.make_move("not-a-uci") is False
+
+    assert new_game.board.fen() == initial_fen
+    assert new_game.history_uci == []
+    assert "Move Error" in capsys.readouterr().err

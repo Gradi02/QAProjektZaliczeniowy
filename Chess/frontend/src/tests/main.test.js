@@ -225,6 +225,38 @@ describe('Główny kontroler gry (Main Controller)', () => {
 
             expect(api.executeMove).toHaveBeenCalledWith('game_123', 'e2e4');
         });
+
+        it('powinien odrzucić propozycję bez wykonywania ruchu po komendzie "nie"', async () => {
+            appState.currentGameId = 'game_123';
+            appState.pendingMove = { uci: 'e2e4', san: 'e4' };
+            appState.board.fen = jest.fn(() => 'starting-fen');
+            api.recognizeSpeech.mockResolvedValue({ text: 'nie' });
+
+            await main.handleRecognizedSpeech(new Blob());
+
+            expect(appState.pendingMove).toBeNull();
+            expect(api.executeMove).not.toHaveBeenCalled();
+            expect(ui.clearHighlights).toHaveBeenCalled();
+            expect(ui.updateVoiceStatusPanel).toHaveBeenCalledWith('default', {
+                message: 'Anulowano. Spróbuj ponownie.'
+            });
+        });
+
+        it('powinien zachować oczekujący ruch dla niezrozumiałej komendy potwierdzenia', async () => {
+            appState.currentGameId = 'game_123';
+            appState.pendingMove = { uci: 'e2e4', san: 'e4' };
+            document.body.innerHTML = '<div id="status-header"></div>';
+            api.recognizeSpeech.mockResolvedValue({ text: 'może kiedyś' });
+
+            await main.handleRecognizedSpeech(new Blob());
+
+            expect(appState.pendingMove).toEqual({ uci: 'e2e4', san: 'e4' });
+            expect(api.executeMove).not.toHaveBeenCalled();
+            expect(ui.updateVoiceStatusPanel).toHaveBeenCalledWith('confirmation', expect.objectContaining({
+                move: 'e4',
+                message: 'Nie zrozumiałem. Powiedz "tak" lub "nie".'
+            }));
+        });
     });
 
     describe('handleConfirmMove', () => {
